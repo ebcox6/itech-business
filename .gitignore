@@ -1,0 +1,4 @@
+.vercel
+.DS_Store
+assess-app/node_modules
+CLAUDE-CODE-BRIEF-adapt-assessment.md

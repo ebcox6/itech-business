@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/assess", "destination": "/assess/index.html" },
+    { "source": "/assess/(.*)", "destination": "/assess/$1" }
+  ]
+}

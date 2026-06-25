@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>i-Tech Academy — AI Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --prussian:   #001e62;
+    --prussian-mid: #002a7a;
+    --blue:       #006cff;
+    --blue-light: rgba(0,108,255,0.10);
+    --orange:     #ef7225;
+    --white:      #ffffff;
+    --off-white:  #f0f2f7;
+    --text:       #1a1a2e;
+    --text-muted: #4a5580;
+    --border:     #dde3f0;
+    --card-bg:    #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Open Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--text);
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    background: var(--prussian);
+    padding: 14px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .topbar img { height: 44px; width: auto; }
+
+  .topbar-contact {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .topbar-contact a { color: rgba(255,255,255,0.65); text-decoration: none; transition: color 0.2s; }
+  .topbar-contact a:hover { color: var(--orange); }
+  .top-sep { width: 1px; height: 12px; background: rgba(255,255,255,0.2); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #001e62 0%, #00318a 100%);
+    padding: 56px 40px 64px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 44px;
+    background: var(--off-white);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 18px;
+  }
+
+  .hero-eyebrow span { display: inline-block; width: 24px; height: 2px; background: var(--orange); border-radius: 2px; }
+
+  .hero h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(34px, 5.5vw, 60px);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--white);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .hero h1 em { font-style: normal; color: var(--orange); }
+
+  .hero-tagline {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 24px;
+  }
+
+  .hero p {
+    max-width: 560px;
+    margin: 0 auto;
+    font-size: 15.5px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.72);
+  }
+
+  /* ── SERVICES SECTION ── */
+  .services-section {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 0 24px 72px;
+  }
+
+  .section-eyebrow {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+    padding: 40px 0 24px;
+  }
+
+  /* ── NAV BAR (5 buttons) ── */
+  .service-nav {
+    background: var(--prussian);
+    border-radius: 6px;
+    display: flex;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+
+  .nav-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    background: none;
+    border: none;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    cursor: pointer;
+    color: rgba(255,255,255,0.65);
+    text-align: left;
+    transition: background 0.18s, color 0.18s;
+  }
+
+  .nav-btn:last-child { border-right: none; }
+  .nav-btn:hover { background: rgba(255,255,255,0.07); color: var(--white); }
+
+  .nav-btn.active {
+    background: rgba(239,114,37,0.15);
+    color: var(--white);
+    border-bottom: 3px solid var(--orange);
+  }
+
+  .nav-btn.active .nav-num { color: var(--orange); }
+
+  .nav-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    opacity: 0.8;
+  }
+
+  .nav-btn.active .nav-icon { opacity: 1; }
+
+  .nav-text { line-height: 1.25; }
+  .nav-num {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 2px;
+  }
+  .nav-label {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── CARDS GRID ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  /* ── PARTNER BANNER ── */
+  .partner-banner {
+    margin-top: 40px;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+  }
+  .partner-banner img {
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    border-radius: 10px;
+  }
+
+  /* ── CARD ── */
+  .svc-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 26px 24px;
+    box-shadow: 0 1px 4px rgba(0,30,98,0.06);
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+
+  .svc-card:hover {
+    box-shadow: 0 4px 16px rgba(0,30,98,0.1);
+    border-color: #c0cbdf;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: var(--blue-light);
+    border: 1px solid rgba(0,108,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--prussian);
+    line-height: 1.2;
+  }
+
+  .card-desc {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  /* Orange divider line */
+  .card-divider {
+    width: 36px;
+    height: 3px;
+    background: var(--orange);
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+
+  /* Toggle link */
+  .toggle-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--blue);
+    cursor: pointer;
+    user-select: none;
+    margin-bottom: 0;
+    transition: color 0.15s;
+    background: none;
+    border: none;
+    padding: 0;
+  }
+
+  .toggle-link:hover { color: var(--orange); }
+
+  .toggle-arrow {
+    font-size: 10px;
+    transition: transform 0.25s;
+    color: var(--orange);
+  }
+
+  .svc-card.open .toggle-arrow { transform: rotate(180deg); }
+
+  /* Dropdown list */
+  .card-list-wrap {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+
+  .card-list {
+    list-style: none;
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .card-list li {
+    font-size: 13px;
+    color: var(--text-muted);
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .card-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--orange);
+  }
+
+  /* ── WEBINAR STRIP ── */
+  .webinar-strip {
+    background: var(--prussian);
+    border-radius: 10px;
+    padding: 40px 44px;
+    margin-top: 40px;
+    box-shadow: 0 4px 24px rgba(0,30,98,0.18);
+  }
+
+  .webinar-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 32px;
+    margin-bottom: 32px;
+  }
+
+  .webinar-text h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .webinar-text h3 span { color: var(--orange); }
+
+  .webinar-text p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.62);
+    max-width: 520px;
+    line-height: 1.65;
+  }
+
+  .webinar-callouts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 28px;
+  }
+
+  .callout {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .callout-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--white);
+  }
+
+  .callout-label .c-icon { font-size: 16px; }
+
+  .callout p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.55;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--orange);
+    padding: 14px 30px;
+    border-radius: 4px;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 2px 12px rgba(239,114,37,0.35);
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-primary:hover { background: #ff8533; box-shadow: 0 4px 20px rgba(239,114,37,0.5); }
+
+  /* ── TRUST BLOCK ── */
+  .trust-block {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 40px;
+    text-align: center;
+    margin-top: 20px;
+    box-shadow: 0 1px 4px rgba(0,30,98,0.06);
+  }
+
+  .trust-block p.lead {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--prussian);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 10px;
+  }
+
+  .trust-block p.sub {
+    font-size: 14px;
+    color: var(--text-muted);
+    max-width: 560px;
+    margin: 0 auto;
+    line-height: 1.65;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--prussian);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 48px;
+  }
+
+  footer a, footer span { font-size: 13px; color: rgba(255,255,255,0.5); text-decoration: none; }
+  footer a:hover { color: var(--orange); }
+  .f-sep { width: 1px; height: 12px; background: rgba(255,255,255,0.18); }
+
+  /* ── ADAPT SECTION ── */
+  .adapt-section {
+    margin-top: 48px;
+    background: var(--prussian);
+    border-radius: 10px;
+    padding: 48px 44px;
+    box-shadow: 0 4px 24px rgba(0,30,98,0.18);
+  }
+  .adapt-header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .adapt-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 26px;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--white);
+    letter-spacing: 0.02em;
+    margin-bottom: 14px;
+  }
+  .adapt-title span { color: var(--orange); }
+  .adapt-intro {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    max-width: 620px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+  .adapt-steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+  .adapt-step {
+    text-align: center;
+    padding: 24px 16px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.04);
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .adapt-step:hover {
+    background: rgba(239,114,37,0.1);
+    border-color: var(--orange);
+  }
+  .step-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--orange);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .step-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .step-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.5;
+  }
+  /* Ascending maturity stages: cards climb from faint to solid */
+  .maturity-step { display: flex; flex-direction: column; }
+  .maturity-step .step-num { color: var(--orange); }
+  .maturity-step.lvl-1 { background: rgba(255,255,255,0.03); }
+  .maturity-step.lvl-2 { background: rgba(255,255,255,0.06); }
+  .maturity-step.lvl-3 { background: rgba(255,255,255,0.10); }
+  .maturity-step.lvl-4 { background: rgba(0,108,255,0.16); border-color: rgba(0,108,255,0.4); }
+  .maturity-step.lvl-5 { background: rgba(239,114,37,0.16); border-color: var(--orange); }
+  .maturity-step.lvl-5 .step-label { color: var(--orange); }
+
+  /* ── PROOF SECTION ── */
+  .proof-section {
+    margin-top: 24px;
+  }
+  .proof-section .section-eyebrow {
+    margin-bottom: 20px;
+  }
+  .proof-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .proof-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px;
+    box-shadow: 0 1px 4px rgba(0,30,98,0.06);
+    border-left: 4px solid var(--orange);
+  }
+  .proof-sector {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--prussian);
+    margin-bottom: 12px;
+  }
+  .proof-stat {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
+  /* ── CTA STACK ── */
+  .cta-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .btn-secondary {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-secondary:hover {
+    color: var(--orange);
+    border-color: var(--orange);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 800px) {
+    .service-nav { flex-wrap: wrap; border-radius: 6px; }
+    .nav-btn { flex: 1 1 40%; border-right: 1px solid rgba(255,255,255,0.1); border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .cards-grid { grid-template-columns: 1fr; }
+    .webinar-strip { padding: 28px 24px; }
+    .webinar-top { flex-direction: column; text-align: center; }
+    .webinar-callouts { grid-template-columns: 1fr; }
+    .topbar { padding: 12px 20px; }
+    .topbar-contact { display: none; }
+    .hero { padding: 44px 24px 60px; }
+    .adapt-section { padding: 32px 24px; }
+    .adapt-steps { grid-template-columns: repeat(2, 1fr); }
+    .adapt-step:last-child { grid-column: span 2; }
+    .proof-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <img src="logo.webp" alt="i-Tech Academy">
+  <div class="topbar-contact">
+    <a href="https://i-techsupport.com">i-techsupport.com</a>
+    <div class="top-sep"></div>
+    <a href="mailto:info@i-techsupport.com">info@i-techsupport.com</a>
+    <div class="top-sep"></div>
+    <span>(407) 265-2000</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow"><span></span>Business Services<span></span></div>
+  <h1>Your Team's<br><em>AI Advantage.</em></h1>
+  <p class="hero-tagline">AI Strategy &nbsp;·&nbsp; Governance &nbsp;·&nbsp; Workforce Enablement</p>
+  <p>AI is changing how business gets done. We make sure your team isn't left behind. Whether you're just starting to explore AI, need to get more out of Microsoft 365, or want to cut hours of manual work through automation — we've got you. No jargon, no pressure. Just practical help that makes a real difference on Monday morning.</p>
+</div>
+
+<!-- SERVICES SECTION -->
+<div class="services-section">
+
+  <p class="section-eyebrow">AI-Forward Services for Modern Organizations</p>
+
+  <!-- NAV BAR: 3 buttons -->
+  <div class="service-nav">
+    <button class="nav-btn active" onclick="scrollToCard('card-1', this)">
+      <span class="nav-icon">🛡️</span>
+      <span class="nav-text">
+        <span class="nav-num">01</span>
+        <span class="nav-label">AI Governance &amp; Risk</span>
+      </span>
+    </button>
+    <button class="nav-btn" onclick="scrollToCard('card-2', this)">
+      <span class="nav-icon">🤖</span>
+      <span class="nav-text">
+        <span class="nav-num">02</span>
+        <span class="nav-label">AI Strategy &amp; Deployment</span>
+      </span>
+    </button>
+    <button class="nav-btn" onclick="scrollToCard('card-3', this)">
+      <span class="nav-icon">🖥️</span>
+      <span class="nav-text">
+        <span class="nav-num">03</span>
+        <span class="nav-label">M365 &amp; Automation</span>
+      </span>
+    </button>
+  </div>
+
+  <!-- Cards grid: 3 -->
+  <div class="cards-grid">
+
+    <div class="svc-card" id="card-1">
+      <div class="card-header">
+        <div class="card-icon">🛡️</div>
+        <div class="card-title">AI Governance &amp; Risk Management</div>
+      </div>
+      <p class="card-desc">AI without guardrails is an institutional liability. We build the policies, frameworks, and compliance infrastructure that let your organization move fast on AI — without moving recklessly.</p>
+      <div class="card-divider"></div>
+      <button class="toggle-link" onclick="toggleCard('card-1')">
+        See what's included <span class="toggle-arrow">▼</span>
+      </button>
+      <div class="card-list-wrap">
+        <ul class="card-list">
+          <li>Know exactly which AI risks your organization is exposed to — before they become incidents</li>
+          <li>Deploy an Acceptable Use Policy (AUP) your staff will actually follow, not just sign</li>
+          <li>Align your AI governance framework to HIPAA, FERPA, or GDPR — whichever governs your work</li>
+          <li>Establish clear boundaries for what AI tools can access, store, and generate in your environment</li>
+          <li>Build a governance posture that satisfies board-level scrutiny and day-to-day operational reality</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="svc-card" id="card-2">
+      <div class="card-header">
+        <div class="card-icon">🤖</div>
+        <div class="card-title">AI Strategy &amp; Deployment</div>
+      </div>
+      <p class="card-desc">Not sure where AI fits — or where to start? We assess your readiness, cut through the vendor noise, and deploy AI in a way your leadership team can defend and your staff can actually use.</p>
+      <div class="card-divider"></div>
+      <button class="toggle-link" onclick="toggleCard('card-2')">
+        See what's included <span class="toggle-arrow">▼</span>
+      </button>
+      <div class="card-list-wrap">
+        <ul class="card-list">
+          <li>Know exactly where your AI gaps are and what to fix first — in two weeks, not six months</li>
+          <li>Get a vendor-neutral evaluation your team can act on, not a pitch deck dressed as a strategy</li>
+          <li>Launch AI in phases your organization can absorb without losing momentum or trust</li>
+          <li>Give every manager a clear playbook for leading their team through the transition</li>
+          <li>Build a roadmap that evolves as the technology does — not one that's obsolete in a year</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="svc-card" id="card-3">
+      <div class="card-header">
+        <div class="card-icon">🖥️</div>
+        <div class="card-title">Microsoft 365 &amp; Workflow Automation</div>
+      </div>
+      <p class="card-desc">We deploy AI inside the tools your team already uses — no new platforms required. From Copilot adoption to Power Automate flows, we turn your existing M365 investment into a force multiplier.</p>
+      <div class="card-divider"></div>
+      <button class="toggle-link" onclick="toggleCard('card-3')">
+        See what's included <span class="toggle-arrow">▼</span>
+      </button>
+      <div class="card-list-wrap">
+        <ul class="card-list">
+          <li>Stop paying for tools your team doesn't use — get full ROI from your M365 subscription</li>
+          <li>Cut hours of manual work per week with Power Automate flows built around your actual processes</li>
+          <li>Give every role — managers, admin, front-line staff — AI capabilities matched to their daily work</li>
+          <li>Deploy M365 Copilot in a way that's governed, not just switched on</li>
+          <li>Leave your team with recorded walkthroughs and reference guides they can use independently</li>
+        </ul>
+      </div>
+    </div>
+
+  </div><!-- /cards-grid -->
+
+  <!-- MATURITY SECTION -->
+  <div class="adapt-section">
+    <div class="adapt-header">
+      <p class="section-eyebrow">Our Methodology</p>
+      <h2 class="adapt-title">The Five Levels of <span>AI Maturity</span></h2>
+      <p class="adapt-intro">Our model, crawl to run. The question is never your level. It is your next move. Every engagement starts by finding where you stand today, then sequences the work to move you up.</p>
+    </div>
+    <div class="adapt-steps maturity-steps">
+      <div class="adapt-step maturity-step lvl-1">
+        <div class="step-num">1</div>
+        <div class="step-label">Unaware</div>
+        <div class="step-desc">No governance, no policy, AI usage unknown to leadership</div>
+      </div>
+      <div class="adapt-step maturity-step lvl-2">
+        <div class="step-num">2</div>
+        <div class="step-label">Experimenting</div>
+        <div class="step-desc">Staff actively using AI, limited oversight, no formal governance</div>
+      </div>
+      <div class="adapt-step maturity-step lvl-3">
+        <div class="step-num">3</div>
+        <div class="step-label">Managed</div>
+        <div class="step-desc">Approved tools, basic policy, leadership aware, initial training</div>
+      </div>
+      <div class="adapt-step maturity-step lvl-4">
+        <div class="step-num">4</div>
+        <div class="step-label">Integrated</div>
+        <div class="step-desc">Department use cases, governance processes, measured outcomes</div>
+      </div>
+      <div class="adapt-step maturity-step lvl-5">
+        <div class="step-num">5</div>
+        <div class="step-label">Strategic</div>
+        <div class="step-desc">Executive sponsorship, AI roadmap, AI built into strategy</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROOF SECTION -->
+  <div class="proof-section">
+    <p class="section-eyebrow">Real Results</p>
+    <div class="proof-grid">
+      <div class="proof-card">
+        <div class="proof-sector">🎓 Education</div>
+        <p class="proof-stat">Developed a school-wide AI governance framework for a Catholic high school — including a custom Acceptable Use Policy, student tool adoption guidelines spanning 90 courses, and hands-on faculty and staff training designed to make responsible AI use the default, not the exception.</p>
+      </div>
+      <div class="proof-card">
+        <div class="proof-sector">🏢 Business</div>
+        <p class="proof-stat">Co-built with a Solutions Architect, a custom AI agent embedded directly into their existing workflow — cutting a 2-hour process to under 30 minutes without compromising data security, client ethics, or the accountability standards their clients expect.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PARTNER BANNER -->
+  <div class="partner-banner">
+    <img src="partner banner.webp" alt="Official IT Partner of Orlando City and Orlando Pride">
+  </div>
+
+  <!-- WEBINAR STRIP -->
+  <div class="webinar-strip">
+    <div class="webinar-top">
+      <div class="webinar-text">
+        <h3>In-Person &amp; Virtual Training — <span>Start with an AI Readiness Assessment</span></h3>
+        <p>Two weeks. A defined deliverable. A clear set of next steps your leadership team can act on immediately. We scope the assessment to your organization's size and sector — education, business, or nonprofit.</p>
+      </div>
+      <div class="cta-stack">
+        <a href="/assess" class="btn-primary">Start with an AI Readiness Assessment →</a>
+        <a href="mailto:info@i-techsupport.com" class="btn-secondary">General Inquiry</a>
+      </div>
+    </div>
+    <div class="webinar-callouts">
+      <div class="callout">
+        <div class="callout-label"><span class="c-icon">📍</span> On-Site Training</div>
+        <p>We come to you. Workshops tailored to your team's roles, tools, and pace.</p>
+      </div>
+      <div class="callout">
+        <div class="callout-label"><span class="c-icon">💻</span> Live Webinars</div>
+        <p>Interactive sessions your team joins from anywhere. Real tools, same-day results.</p>
+      </div>
+      <div class="callout">
+        <div class="callout-label"><span class="c-icon">🎥</span> On-Demand Resources</div>
+        <p>Recorded sessions and quick-reference guides your team keeps forever.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST BLOCK -->
+  <div class="trust-block">
+    <p class="lead">Your Partner in Smarter Business. Stronger Teams.</p>
+    <p class="sub">Not sure if you're ready for AI? That's exactly why we're here. We've helped teams go from "what even is ChatGPT?" to saving hours every week through automation and smarter prompting. We meet you where you are, move at your pace, and make sure nobody gets left behind.</p>
+  </div>
+
+</div><!-- /services-section -->
+
+<!-- FOOTER -->
+<footer>
+  <a href="https://i-techsupport.com">i-techsupport.com</a>
+  <div class="f-sep"></div>
+  <a href="mailto:info@i-techsupport.com">info@i-techsupport.com</a>
+  <div class="f-sep"></div>
+  <span>(407) 265-2000</span>
+</footer>
+
+<script>
+  function closeCard(card) {
+    const wrap = card.querySelector('.card-list-wrap');
+    const btn  = card.querySelector('.toggle-link');
+    card.classList.remove('open');
+    wrap.style.maxHeight = '0';
+    btn.innerHTML = 'See what\'s included <span class="toggle-arrow">▼</span>';
+  }
+
+  function openCard(card) {
+    const wrap = card.querySelector('.card-list-wrap');
+    const btn  = card.querySelector('.toggle-link');
+    card.classList.add('open');
+    wrap.style.maxHeight = wrap.scrollHeight + 'px';
+    btn.innerHTML = 'Hide details <span class="toggle-arrow">▲</span>';
+  }
+
+  function toggleCard(id) {
+    const card   = document.getElementById(id);
+    const isOpen = card.classList.contains('open');
+
+    // Close all cards
+    document.querySelectorAll('.svc-card').forEach(closeCard);
+
+    // If it wasn't open, open it
+    if (!isOpen) openCard(card);
+  }
+
+  function scrollToCard(id, btn) {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const card = document.getElementById(id);
+    if (card) {
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.style.borderColor = '#ef7225';
+      card.style.boxShadow = '0 0 0 3px rgba(239,114,37,0.25)';
+      setTimeout(() => {
+        card.style.borderColor = '';
+        card.style.boxShadow = '';
+      }, 1200);
+    }
+  }
+</script>
+</body>
+</html>
