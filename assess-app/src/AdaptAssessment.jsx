@@ -41,12 +41,10 @@ const DIMENSIONS = [
     tagline: "Leadership direction, ownership, and business purpose",
     questions: {
       school: [
-        "Our leadership team can clearly articulate why we are exploring AI and what success would look like for our school.",
         "AI initiatives connect to our strategic plan or mission rather than running as one-off experiments.",
         "A designated person or team is accountable for AI decisions on our campus.",
       ],
       business: [
-        "Our leadership team can clearly articulate why we are exploring AI and what business outcomes we expect.",
         "AI initiatives connect to business strategy and goals rather than running as one-off experiments.",
         "A designated person or team is accountable for AI governance across the organization.",
       ],
@@ -61,12 +59,10 @@ const DIMENSIONS = [
       school: [
         "We have a written AI policy that covers acceptable use for both staff and students.",
         "We have classified our data and defined what may and may not be entered into an AI tool.",
-        "We require review or sign-off before a new AI tool touches student or operational data.",
       ],
       business: [
         "We have a written AI policy that defines acceptable use across every role.",
         "We have classified our data and defined what may and may not be entered into an AI tool.",
-        "We require review or sign-off before any AI tool touches business data.",
       ],
     },
   },
@@ -77,12 +73,10 @@ const DIMENSIONS = [
     tagline: "Real usage, training, and measured value",
     questions: {
       school: [
-        "Leadership has clear visibility into which AI tools staff are actually using day to day.",
         "Staff have access to training that helps them use approved AI tools well, not just permission to try them.",
         "We have identified specific workflows where AI is delivering measurable time or quality gains.",
       ],
       business: [
-        "Leadership has clear visibility into which AI tools employees are actually using day to day.",
         "Employees have access to training that helps them use approved AI tools well, not just permission to try them.",
         "We have identified specific use cases where AI is delivering measurable business value.",
       ],
@@ -97,12 +91,10 @@ const DIMENSIONS = [
       school: [
         "Human review is required on AI output before it reaches families, students, or official records.",
         "We apply least-privilege access so AI tools and connectors see only what a task requires.",
-        "Our incident response and data protection practices account for AI tools and connectors.",
       ],
       business: [
         "Human review is required on AI output before it reaches a client or drives a business decision.",
         "We audit permissions and apply least-privilege access before enabling any AI connector or plugin.",
-        "Our incident response, cyber insurance, and security policies explicitly account for AI usage.",
       ],
     },
   },
