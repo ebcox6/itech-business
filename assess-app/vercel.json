@@ -1,4 +1,3 @@
 {
-  "buildCommand": "npm run build",
-  "outputDirectory": "../assess"
+  "buildCommand": "npm run build"
 }
